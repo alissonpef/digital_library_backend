@@ -1,5 +1,5 @@
 {
-  "name": "book-end-api",
+  "name": "digital_library_backend",
   "version": "1.0.0",
   "description": "A secure RESTful API to manage books and user loans in a digital library system.",
   "main": "src/index.js",
@@ -45,7 +45,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alissonpef/Book-End-API.git"
+    "url": "git+https://github.com/alissonpef/digital_library_backend.git"
   },
   "keywords": [
     "node",
@@ -58,7 +58,7 @@
   "author": "Álisson Pereira Ferreira <alissonpef@gmail.com>",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/alissonpef/Book-End-API/issues"
+    "url": "https://github.com/alissonpef/digital_library_backend/issues"
   },
-  "homepage": "https://github.com/alissonpef/Book-End-API#readme"
+  "homepage": "https://github.com/alissonpef/digital_library_backend#readme"
 }

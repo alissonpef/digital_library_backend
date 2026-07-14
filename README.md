@@ -12,7 +12,7 @@
 <!-- CABEÇALHO DO PROJETO -->
 <br />
 <div align="center">
-  <a href="https://github.com/alissonpef/Book-End-API">
+  <a href="https://github.com/alissonpef/digital_library_backend">
     <img src="assets/logo.png" alt="Logo" width="150" height="150">
   </a>
 
@@ -21,12 +21,12 @@
   <p align="center">
     Uma API RESTful robusta e segura para gerenciamento de biblioteca digital e controle de empréstimos.
     <br />
-    <a href="https://github.com/alissonpef/Book-End-API"><strong>Explore a documentação »</strong></a>
+    <a href="https://github.com/alissonpef/digital_library_backend"><strong>Explore a documentação »</strong></a>
     <br />
     <br />
-    <a href="https://github.com/alissonpef/Book-End-API/issues">Reportar Bug</a>
+    <a href="https://github.com/alissonpef/digital_library_backend/issues">Reportar Bug</a>
     &middot;
-    <a href="https://github.com/alissonpef/Book-End-API/issues">Solicitar Recurso</a>
+    <a href="https://github.com/alissonpef/digital_library_backend/issues">Solicitar Recurso</a>
   </p>
 </div>
 
@@ -90,7 +90,7 @@ Certifique-se de ter os seguintes componentes instalados:
 
 1. Clone o repositório:
    ```sh
-   git clone https://github.com/alissonpef/Book-End-API.git
+   git clone https://github.com/alissonpef/digital_library_backend.git
    ```
 2. Instale as dependências do projeto:
    ```sh
@@ -184,7 +184,7 @@ Distribuído sob a Licença MIT. Veja `LICENSE` para mais informações.
 
 Álisson Pereira Ferreira - alissonpef@gmail.com - [LinkedIn](https://www.linkedin.com/in/alisson-pereira-ferreira/)
 
-Link do Projeto: [https://github.com/alissonpef/Book-End-API](https://github.com/alissonpef/Book-End-API)
+Link do Projeto: [https://github.com/alissonpef/digital_library_backend](https://github.com/alissonpef/digital_library_backend)
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
@@ -194,16 +194,16 @@ Made with ❤️ by **Alisson Pereira**.
 
 <!-- MARKDOWN LINKS & IMAGES -->
 
-[contributors-shield]: https://img.shields.io/github/contributors/alissonpef/Book-End-API.svg?style=for-the-badge
-[contributors-url]: https://github.com/alissonpef/Book-End-API/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/alissonpef/Book-End-API.svg?style=for-the-badge
-[forks-url]: https://github.com/alissonpef/Book-End-API/network/members
-[stars-shield]: https://img.shields.io/github/stars/alissonpef/Book-End-API.svg?style=for-the-badge
-[stars-url]: https://github.com/alissonpef/Book-End-API/stargazers
-[issues-shield]: https://img.shields.io/github/issues/alissonpef/Book-End-API.svg?style=for-the-badge
-[issues-url]: https://github.com/alissonpef/Book-End-API/issues
-[license-shield]: https://img.shields.io/github/license/alissonpef/Book-End-API.svg?style=for-the-badge
-[license-url]: https://github.com/alissonpef/Book-End-API/blob/main/LICENSE
+[contributors-shield]: https://img.shields.io/github/contributors/alissonpef/digital_library_backend.svg?style=for-the-badge
+[contributors-url]: https://github.com/alissonpef/digital_library_backend/graphs/contributors
+[forks-shield]: https://img.shields.io/github/forks/alissonpef/digital_library_backend.svg?style=for-the-badge
+[forks-url]: https://github.com/alissonpef/digital_library_backend/network/members
+[stars-shield]: https://img.shields.io/github/stars/alissonpef/digital_library_backend.svg?style=for-the-badge
+[stars-url]: https://github.com/alissonpef/digital_library_backend/stargazers
+[issues-shield]: https://img.shields.io/github/issues/alissonpef/digital_library_backend.svg?style=for-the-badge
+[issues-url]: https://github.com/alissonpef/digital_library_backend/issues
+[license-shield]: https://img.shields.io/github/license/alissonpef/digital_library_backend.svg?style=for-the-badge
+[license-url]: https://github.com/alissonpef/digital_library_backend/blob/main/LICENSE
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
 [linkedin-url]: https://www.linkedin.com/in/alisson-pereira-ferreira/
 [JavaScript.js]: https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black
