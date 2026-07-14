@@ -1,4 +1,4 @@
-const { PrismaClient } = require("@prisma/client");
+const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
 async function getAllLoans() {
@@ -28,7 +28,7 @@ async function createLoan(userId, bookId) {
   });
 
   if (!book || book.quantityAvailable < 1) {
-    throw new Error("Book not available.");
+    throw new Error('Book not available.');
   }
 
   const newLoan = await prisma.loan.create({
@@ -54,11 +54,11 @@ async function returnLoan(id) {
   });
 
   if (!loan) {
-    throw new Error("Loan not found.");
+    throw new Error('Loan not found.');
   }
 
   if (loan.returnedAt) {
-    throw new Error("Book already returned.");
+    throw new Error('Book already returned.');
   }
 
   const updatedLoan = await prisma.loan.update({

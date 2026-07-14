@@ -1,18 +1,18 @@
-const express = require("express");
-const authRoutes = require("./routes/auth.routes");
-const apiRoutes = require("./routes/api.routes");
-const errorMiddleware = require("./middlewares/error.middleware");
+const express = require('express');
+const authRoutes = require('./routes/auth.routes');
+const apiRoutes = require('./routes/api.routes');
+const errorMiddleware = require('./middlewares/error.middleware');
 
 const app = express();
 
 app.use(express.json());
 
-app.get("/", (req, res) => {
-  res.send("<h1>Book-End API is running! 🚀</h1>");
+app.get('/', (req, res) => {
+  res.send('<h1>Book-End API is running! 🚀</h1>');
 });
 
 app.use(authRoutes);
-app.use("/api", apiRoutes);
+app.use('/api', apiRoutes);
 
 app.use(errorMiddleware);
 

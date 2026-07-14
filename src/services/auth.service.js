@@ -1,6 +1,6 @@
-const { PrismaClient } = require("@prisma/client");
-const bcrypt = require("bcrypt");
-const jwt = require("jsonwebtoken");
+const { PrismaClient } = require('@prisma/client');
+const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
 
 const prisma = new PrismaClient();
 
@@ -9,7 +9,7 @@ async function registerUser(userData) {
 
   const existingUser = await prisma.user.findUnique({ where: { email } });
   if (existingUser) {
-    throw new Error("User with this email already exists.");
+    throw new Error('User with this email already exists.');
   }
 
   const hashedPassword = await bcrypt.hash(password, 10);
@@ -31,16 +31,16 @@ async function loginUser(credentials) {
 
   const user = await prisma.user.findUnique({ where: { email } });
   if (!user) {
-    throw new Error("Invalid credentials.");
+    throw new Error('Invalid credentials.');
   }
 
   const isPasswordValid = await bcrypt.compare(password, user.password);
   if (!isPasswordValid) {
-    throw new Error("Invalid credentials.");
+    throw new Error('Invalid credentials.');
   }
 
   const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, {
-    expiresIn: "1d",
+    expiresIn: '1d',
   });
 
   return { token };
