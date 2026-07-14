@@ -1,11 +1,11 @@
-const loanService = require("../services/loan.service");
+const loanService = require('../services/loan.service');
 
 async function getAllLoans(req, res) {
   try {
     const loans = await loanService.getAllLoans();
     res.json(loans);
-  } catch (error) {
-    res.status(500).json({ error: "Could not fetch loans." });
+  } catch (_error) {
+    res.status(500).json({ error: 'Could not fetch loans.' });
   }
 }
 
@@ -14,11 +14,11 @@ async function getLoanById(req, res) {
     const { id } = req.params;
     const loan = await loanService.getLoanById(id);
     if (!loan) {
-      return res.status(404).json({ error: "Loan not found." });
+      return res.status(404).json({ error: 'Loan not found.' });
     }
     res.json(loan);
-  } catch (error) {
-    res.status(500).json({ error: "Could not fetch the loan." });
+  } catch (_error) {
+    res.status(500).json({ error: 'Could not fetch the loan.' });
   }
 }
 

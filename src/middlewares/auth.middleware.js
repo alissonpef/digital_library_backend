@@ -1,15 +1,15 @@
-const jwt = require("jsonwebtoken");
-const { PrismaClient } = require("@prisma/client");
+const jwt = require('jsonwebtoken');
+const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
 async function ensureAuth(req, res, next) {
   const authHeader = req.headers.authorization;
 
   if (!authHeader) {
-    return res.status(401).json({ error: "No token provided." });
+    return res.status(401).json({ error: 'No token provided.' });
   }
 
-  const [, token] = authHeader.split(" ");
+  const [, token] = authHeader.split(' ');
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
@@ -20,14 +20,14 @@ async function ensureAuth(req, res, next) {
     });
 
     if (!user) {
-      return res.status(401).json({ error: "User not found." });
+      return res.status(401).json({ error: 'User not found.' });
     }
 
     req.user = user;
 
     return next();
-  } catch (error) {
-    return res.status(401).json({ error: "Invalid token." });
+  } catch (_error) {
+    return res.status(401).json({ error: 'Invalid token.' });
   }
 }
 

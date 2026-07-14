@@ -1,14 +1,13 @@
-const HttpError = require("../errors/HttpError");
+const HttpError = require('../errors/http-error');
 
-// eslint-disable-next-line no-unused-vars
-function errorMiddleware(error, req, res, next) {
+function errorMiddleware(error, req, res, _next) {
   if (error instanceof HttpError) {
     return res.status(error.status).json({ error: error.message });
   }
 
   console.error(error);
 
-  return res.status(500).json({ error: "Internal Server Error" });
+  return res.status(500).json({ error: 'Internal Server Error' });
 }
 
 module.exports = errorMiddleware;
