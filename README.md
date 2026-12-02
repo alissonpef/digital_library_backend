@@ -1,198 +1,239 @@
 <a id="readme-top"></a>
 
-<!-- ESCUDOS DO PROJETO -->
+<!-- PROJECT SHIELDS -->
+<div align="center">
 
 [![Contributors][contributors-shield]][contributors-url]
 [![Forks][forks-shield]][forks-url]
-[![Stars][stars-shield]][stars-url]
+[![Stargazers][stars-shield]][stars-url]
 [![Issues][issues-shield]][issues-url]
-[![MIT License][license-shield]][license-url]
+[![License: MIT][license-shield]][license-url]
 [![LinkedIn][linkedin-shield]][linkedin-url]
 
-<!-- CABEÇALHO DO PROJETO -->
+</div>
+
+<!-- PROJECT HEADER -->
 <br />
 <div align="center">
-  <a href="https://github.com/alissonpef/digital_library_backend">
-    <img src="assets/logo.png" alt="Logo" width="150" height="150">
-  </a>
+  <h1>Digital Library Backend</h1>
 
-  <h3 align="center">BookHub API 📚</h3>
+  <p>
+    <strong>REST API for managing users, book inventory, and loan lifecycles with Express, Prisma, and PostgreSQL.</strong>
+  </p>
 
-  <p align="center">
-    Uma API RESTful robusta e segura para gerenciamento de biblioteca digital e controle de empréstimos.
-    <br />
-    <a href="https://github.com/alissonpef/digital_library_backend"><strong>Explore a documentação »</strong></a>
-    <br />
-    <br />
-    <a href="https://github.com/alissonpef/digital_library_backend/issues">Reportar Bug</a>
+  <p>
+    <a href="#about-the-project">About</a>
     &middot;
-    <a href="https://github.com/alissonpef/digital_library_backend/issues">Solicitar Recurso</a>
+    <a href="#built-with">Tech Stack</a>
+    &middot;
+    <a href="#getting-started">Getting Started</a>
+    &middot;
+    <a href="#usage">Usage</a>
+    &middot;
+    <a href="#project-structure">Project Structure</a>
   </p>
 </div>
 
-<!-- ÍNDICE -->
+<!-- TABLE OF CONTENTS -->
 <details>
-  <summary>Índice</summary>
+  <summary><strong>Table of Contents</strong></summary>
   <ol>
     <li>
-      <a href="#sobre-o-projeto">Sobre O Projeto</a>
+      <a href="#about-the-project">About The Project</a>
       <ul>
-        <li><a href="#construído-com">Construído Com</a></li>
+        <li><a href="#built-with">Built With</a></li>
       </ul>
     </li>
     <li>
-      <a href="#começando">Começando</a>
+      <a href="#getting-started">Getting Started</a>
       <ul>
-        <li><a href="#pré-requisitos">Pré-requisitos</a></li>
-        <li><a href="#instalação">Instalação</a></li>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#installation">Installation</a></li>
+        <li><a href="#environment-variables">Environment Variables</a></li>
       </ul>
     </li>
-    <li><a href="#uso">Uso</a></li>
-    <li><a href="#contribuindo">Contribuindo</a></li>
-    <li><a href="#licença">Licença</a></li>
-    <li><a href="#contato">Contato</a></li>
+    <li><a href="#usage">Usage</a></li>
+    <li><a href="#project-structure">Project Structure</a></li>
+    <li><a href="#contributing">Contributing</a></li>
+    <li><a href="#license">License</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ol>
 </details>
 
-<!-- SOBRE O PROJETO -->
+---
 
-## Sobre O Projeto
+## About The Project
 
-Uma API RESTful completa e segura construída com **Node.js** e **Express**, projetada para servir como um backend de alta qualidade para aplicações de gerenciamento de biblioteca digital. O projeto é totalmente containerizado com **Docker**, utiliza o **Prisma ORM** para se comunicar com um banco de dados **PostgreSQL** e é validado por uma suíte robusta de **testes de integração automatizados**.
+Digital Library Backend provides user registration, JWT authentication, book catalog CRUD operations, and loan tracking backed by PostgreSQL via Prisma ORM. Passwords are hashed with bcrypt, and protected routes validate Bearer tokens through Express middleware.
 
-### Construído Com
+Loan creation and return operations update `quantityAvailable` on the corresponding `Book` record and enforce availability checks and ownership rules. The integration test suite spins up an isolated PostgreSQL container via Docker Compose, waits for readiness, applies Prisma migrations, and runs Jest + Supertest sequentially.
 
-- [![JavaScript][JavaScript.js]][JavaScript-url]
-- [![Node.js][Node.js]][Node-url]
-- [![Express][Express.js]][Express-url]
-- [![Prisma][Prisma.io]][Prisma-url]
-- [![PostgreSQL][PostgreSQL.org]][PostgreSQL-url]
-- [![Docker][Docker.com]][Docker-url]
-- [![Jest][Jest.io]][Jest-url]
+### Built With
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+- [![Node.js][nodejs-shield]][nodejs-url]
+- [![Express][express-shield]][express-url]
+- [![Prisma][prisma-shield]][prisma-url]
+- [![PostgreSQL][postgres-shield]][postgres-url]
+- [![Docker][docker-shield]][docker-url]
+- [![Jest][jest-shield]][jest-url]
 
-<!-- COMEÇANDO -->
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## Começando
+---
 
-Siga os passos abaixo para configurar e executar o projeto localmente.
+## Getting Started
 
-### Pré-requisitos
+### Prerequisites
 
-Certifique-se de ter os seguintes componentes instalados:
+- Node.js 20+
+- Docker & Docker Compose
 
-- Node.js (v20 ou superior)
-- npm
-- Docker e Docker Compose
+### Installation
 
-### Instalação
+```bash
+git clone https://github.com/alissonpef/digital_library_backend.git
+cd digital_library_backend
 
-1. Clone o repositório:
-   ```sh
-   git clone https://github.com/alissonpef/digital_library_backend.git
-   ```
-2. Instale as dependências do projeto:
-   ```sh
-   npm install
-   ```
-3. Crie os arquivos de ambiente `.env` e `.env.test` na raiz do projeto com base no template `.env.example`:
+# Copy environment template
+cp .env.example .env
 
-   **Para desenvolvimento (`.env`):**
+# Install dependencies
+npm install
 
-   ```env
-   POSTGRES_USER=app_user
-   POSTGRES_PASSWORD=app_password
-   POSTGRES_DB=book_api_dev_db
-   POSTGRES_PORT=5432
-   DATABASE_URL="postgresql://app_user:app_password@localhost:5432/book_api_dev_db"
-   JWT_SECRET=sua_chave_secreta_super_forte_para_desenvolvimento
-   PORT=3000
-   ```
+# Start PostgreSQL and apply migrations
+npm run services:up
+npm run services:wait
+npm run migrate:dev
+```
 
-   **Para testes (`.env.test`):**
+### Environment Variables
 
-   ```env
-   POSTGRES_USER=app_user
-   POSTGRES_PASSWORD=app_password
-   POSTGRES_DB=book_api_test_db
-   POSTGRES_PORT=5433
-   DATABASE_URL="postgresql://app_user:app_password@localhost:5433/book_api_test_db"
-   JWT_SECRET=qualquer_segredo_para_testes
-   PORT=3000
-   ```
+| Variable | Description | Required |
+| :--- | :--- | :--- |
+| `POSTGRES_USER` | PostgreSQL username for Docker Compose | Yes |
+| `POSTGRES_PASSWORD` | PostgreSQL password for Docker Compose | Yes |
+| `POSTGRES_DB` | PostgreSQL database name | Yes |
+| `POSTGRES_PORT` | Host port mapped to PostgreSQL | Yes |
+| `DATABASE_URL` | Prisma PostgreSQL connection string | Yes |
+| `JWT_SECRET` | Secret key used to sign JWT tokens | Yes |
+| `PORT` | HTTP server port (defaults to `3000`) | No |
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<!-- EXEMPLOS DE USO -->
+---
 
-## Uso
+## Usage
 
-### Scripts Disponíveis
+```bash
+# Run in development mode (starts Docker PostgreSQL + nodemon)
+npm run dev
 
-| Comando                 | Descrição                                                                                                                        |
-| :---------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run dev`           | Inicia o ambiente de desenvolvimento local (Docker Compose com Postgres + Servidor em nodemon).                                  |
-| `npm test`              | Executa a suíte de testes de integração (sobe o banco de testes, roda migrações, executa testes com Jest e derruba o container). |
-| `npm run lint`          | Executa a checagem estática de código com o ESLint.                                                                              |
-| `npm run format`        | Corrige e formata todos os arquivos do projeto usando o Prettier.                                                                |
-| `npm run services:down` | Derruba os serviços Docker do banco de dados de desenvolvimento.                                                                 |
+# Run in production mode
+npm start
 
-### Endpoints da API
+# Run integration tests (isolated Docker DB + migrations + Jest)
+npm test
 
-| Endpoint                | Método   | Descrição                                   | Requer Autenticação? |
-| :---------------------- | :------- | :------------------------------------------ | :------------------- |
-| `/auth/register`        | `POST`   | Cria uma nova conta de usuário.             | Não                  |
-| `/auth/login`           | `POST`   | Autentica um usuário e retorna o token JWT. | Não                  |
-| `/api/books`            | `GET`    | Lista todos os livros.                      | Sim (JWT)            |
-| `/api/books/:id`        | `GET`    | Detalhes de um livro específico.            | Sim (JWT)            |
-| `/api/books`            | `POST`   | Cadastro de novo livro.                     | Sim (JWT)            |
-| `/api/books/:id`        | `PUT`    | Atualização de dados de um livro.           | Sim (JWT)            |
-| `/api/books/:id`        | `DELETE` | Exclusão de um livro.                       | Sim (JWT)            |
-| `/api/loans`            | `GET`    | Lista todos os empréstimos cadastrados.     | Sim (JWT)            |
-| `/api/loans/:id`        | `GET`    | Detalhes de um empréstimo específico.       | Sim (JWT)            |
-| `/api/loans`            | `POST`   | Criação de um novo empréstimo de livro.     | Sim (JWT)            |
-| `/api/loans/:id/return` | `POST`   | Registro de devolução de livro empréstado.  | Sim (JWT)            |
+# Lint and format
+npm run lint
+npm run format
+```
 
-<!-- CONTRIBUINDO -->
+### Endpoints
 
-## Contribuindo
+| Method | Route | Auth | Description |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/auth/register` | Public | Register a new user |
+| `POST` | `/auth/login` | Public | Authenticate and receive a JWT |
+| `GET` | `/api/books` | Bearer | List all books |
+| `GET` | `/api/books/:id` | Bearer | Get a book by ID |
+| `POST` | `/api/books` | Bearer | Create a new book |
+| `PUT` | `/api/books/:id` | Bearer | Update a book |
+| `DELETE` | `/api/books/:id` | Bearer | Delete a book |
+| `GET` | `/api/loans` | Bearer | List loans |
+| `GET` | `/api/loans/:id` | Bearer | Get a loan by ID |
+| `POST` | `/api/loans` | Bearer | Borrow a book |
+| `POST` | `/api/loans/:id/return` | Bearer | Return a borrowed book |
 
-As contribuições são o que tornam a comunidade open source um lugar tão incrível para aprender, inspirar e criar. Qualquer contribuição que você fizer será **muito apreciada**.
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-Se você tiver alguma sugestão para melhorar o projeto, por favor, faça um fork do repositório e crie um pull request. Você também pode abrir uma issue com a tag "enhancement".
+---
 
-1. Faça o Fork do Projeto
-2. Crie a sua Branch de Funcionalidade (`git checkout -b feature/FuncionalidadeIncrivel`)
-3. Commit suas Mudanças (`git commit -m 'Adicione alguma FuncionalidadeIncrivel'`)
-4. Faça o Push para a Branch (`git push origin feature/FuncionalidadeIncrivel`)
-5. Abra um Pull Request
+## Project Structure
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+```text
+├── infra/
+│   ├── compose.yaml            # PostgreSQL Docker Compose definition
+│   └── scripts/                # Database readiness check script
+├── prisma/
+│   ├── migrations/             # SQL migration history
+│   └── schema.prisma           # User, Book, and Loan data models
+├── src/
+│   ├── controllers/            # HTTP request handlers
+│   ├── errors/                 # Custom HttpError class
+│   ├── middlewares/            # JWT auth and error handling middlewares
+│   ├── routes/                 # Public and authenticated route modules
+│   ├── services/               # Business logic and Prisma queries
+│   └── index.js                # Express app entrypoint
+├── tests/
+│   ├── helpers/                # Database cleanup helpers
+│   └── integration/            # Jest + Supertest suites (auth, book, loan)
+├── .env.example                # Environment variables template
+├── LICENSE                     # MIT License
+├── package.json                # Dependencies and npm scripts
+└── README.md                   # Project documentation
+```
 
-<!-- LICENÇA -->
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## Licença
+---
 
-Distribuído sob a Licença MIT. Veja `LICENSE` para mais informações.
+## Contributing
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+Contributions are welcome. Follow the workflow below:
 
-<!-- CONTATO -->
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/your-feature`)
+3. Run tests and linter checks to ensure everything passes
+4. Commit your changes (`git commit -m 'feat: add xyz support'`)
+5. Push to the branch (`git push origin feature/your-feature`)
+6. Open a **Pull Request**
 
-## Contato
+### Contributors
 
-Álisson Pereira Ferreira - alissonpef@gmail.com - [LinkedIn](https://www.linkedin.com/in/alisson-pereira-ferreira/)
+<a href="https://github.com/alissonpef/digital_library_backend/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=alissonpef/digital_library_backend" alt="Project Contributors" />
+</a>
 
-Link do Projeto: [https://github.com/alissonpef/digital_library_backend](https://github.com/alissonpef/digital_library_backend)
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+---
+
+## License
+
+Distributed under the **MIT** License. See [`LICENSE`](LICENSE) for more information.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+## Contact
+
+**Álisson Pereira Ferreira**
+
+- Email: [alissonpef@gmail.com](mailto:alissonpef@gmail.com)
+- LinkedIn: [linkedin.com/in/alisson-pereira-ferreira](https://www.linkedin.com/in/alisson-pereira-ferreira/)
+- GitHub: [@alissonpef](https://github.com/alissonpef)
+
+Repository: [https://github.com/alissonpef/digital_library_backend](https://github.com/alissonpef/digital_library_backend)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
 Made with ❤️ by **Alisson Pereira**.
 
-<!-- MARKDOWN LINKS & IMAGES -->
+<!-- MARKDOWN SHIELDS & URL REFERENCES -->
 
 [contributors-shield]: https://img.shields.io/github/contributors/alissonpef/digital_library_backend.svg?style=for-the-badge
 [contributors-url]: https://github.com/alissonpef/digital_library_backend/graphs/contributors
@@ -202,21 +243,19 @@ Made with ❤️ by **Alisson Pereira**.
 [stars-url]: https://github.com/alissonpef/digital_library_backend/stargazers
 [issues-shield]: https://img.shields.io/github/issues/alissonpef/digital_library_backend.svg?style=for-the-badge
 [issues-url]: https://github.com/alissonpef/digital_library_backend/issues
-[license-shield]: https://img.shields.io/github/license/alissonpef/digital_library_backend.svg?style=for-the-badge
-[license-url]: https://github.com/alissonpef/digital_library_backend/blob/main/LICENSE
+[license-shield]: https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge
+[license-url]: LICENSE
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
 [linkedin-url]: https://www.linkedin.com/in/alisson-pereira-ferreira/
-[JavaScript.js]: https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black
-[JavaScript-url]: https://developer.mozilla.org/en-US/docs/Web/JavaScript
-[Node.js]: https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white
-[Node-url]: https://nodejs.org/
-[Express.js]: https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white
-[Express-url]: https://expressjs.com/
-[Prisma.io]: https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white
-[Prisma-url]: https://www.prisma.io/
-[PostgreSQL.org]: https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white
-[PostgreSQL-url]: https://www.postgresql.org/
-[Docker.com]: https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white
-[Docker-url]: https://www.docker.com/
-[Jest.io]: https://img.shields.io/badge/Jest-C21325?style=for-the-badge&logo=jest&logoColor=white
-[Jest-url]: https://jestjs.io/
+[nodejs-shield]: https://img.shields.io/badge/Node.js-20+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white
+[nodejs-url]: https://nodejs.org/
+[express-shield]: https://img.shields.io/badge/Express-4.x-000000?style=for-the-badge&logo=express&logoColor=white
+[express-url]: https://expressjs.com/
+[prisma-shield]: https://img.shields.io/badge/Prisma-5.x-2D3748?style=for-the-badge&logo=prisma&logoColor=white
+[prisma-url]: https://www.prisma.io/
+[postgres-shield]: https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white
+[postgres-url]: https://www.postgresql.org/
+[docker-shield]: https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white
+[docker-url]: https://www.docker.com/
+[jest-shield]: https://img.shields.io/badge/Jest-29.x-C21325?style=for-the-badge&logo=jest&logoColor=white
+[jest-url]: https://jestjs.io/
